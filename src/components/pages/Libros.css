@@ -1,0 +1,85 @@
+main {
+    padding: 10px;
+    margin: 5px;
+    width: 100%;
+    display: flex; 
+    flex-direction: column;
+}
+
+.subtitle{
+    font-size: x-large;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.contenido {
+    display: flex;
+    min-height: 50vh;
+}
+
+.libros-cont {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .libros-cont {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .libros-cont {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.libros-cont .card-img-top {
+    height: 250px;
+    object-fit: contain;
+}
+
+.filtro-categorias {
+    position: relative;
+    display: inline-block;
+    margin: 1rem 0;
+}
+
+.btn-categorias {
+    padding: 0.5rem 1rem;
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.menu-categorias {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 100%;
+    margin: 0.25rem 0 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.menu-categorias button {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.menu-categorias button:hover,
+.menu-categorias button.activa {
+    background: #eee;
+}

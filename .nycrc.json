@@ -1,0 +1,5 @@
+{
+    "report-dir": "coverage-e2e",
+    "reporter": ["text", "html"],
+    "exclude": ["cypress/**", "src/mocks/**"]
+}

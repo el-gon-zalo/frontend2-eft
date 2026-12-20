@@ -16,7 +16,7 @@ function Contacto() {
         <div className="text-center mb-4">
           <h1 className="fs-2 fw-bold texto-primario">¿Necesitas ayuda?</h1>
           <p className="mt-3 text-secondary">
-            ¿Tienes dudas sobre nuestros vuelos, hoteles o
+            ¿Tienes dudas sobre nuestros productos o
             recomendaciones? Escríbenos y te responderemos.
           </p>
         </div>
@@ -90,8 +90,8 @@ function Contacto() {
                       Selecciona una opción
                     </option>
                     <option value="consulta">Consulta general</option>
-                    <option value="vuelos">Cambio de fecha o devolución</option>
-                    <option value="pedido">Cancelación de vuelo</option>
+                    <option value="libros">Cambio de fecha o devolución</option>
+                    <option value="pedido">Cancelación de reserva</option>
                     <option value="reclamo">Reclamo o sugerencia</option>
                   </select>
                 </div>

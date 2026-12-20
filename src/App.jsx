@@ -4,42 +4,34 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import PiePagina from './components/PiePagina'
 import Contacto from './components/pages/Contacto'
-import Vuelo from './components/pages/Vuelo'
-import Vuelos from './components/pages/Vuelos'
-import FechasVuelos from './components/pages/FechasVuelos'
-import Hotel from './components/pages/Hotel'
-import Hoteles from './components/pages/Hoteles'
-import FechasHoteles from './components/pages/FechasHoteles'
+import Libro from './components/pages/Libro'
+import Libros from './components/pages/Libros'
+import FechasLibros from './components/pages/FechasLibros'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Cargando from './components/Cargando'
 import CarritoProvider from './context/CarritoProvider'
 import Carrito from './components/pages/Carrito'
 import Inicio from './components/pages/Inicio'
+import Usuarios from './components/pages/Usuarios'
+import Usuario from './components/pages/Usuario'
 
 function App() {
-  const [vuelos, setVuelos] = useState([])
-  const [hoteles, setHoteles] = useState([])
+  const [libros, setLibros] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     const obtenerDatos = async () => {
       try {
-        const [resVuelos, resHoteles] = await Promise.all([
-          fetch("/api/vuelos"),
-          fetch("/api/hoteles"),
+        const [resLibros] = await Promise.all([
+          fetch("/api/libros"),
         ])
 
-        if (!resVuelos.ok) {
-          throw new Error("Error al cargar los vuelos")
+        if (!resLibros.ok) {
+          throw new Error("Error al cargar los libros")
         }
 
-        if (!resHoteles.ok) {
-          throw new Error("Error al cargar los hoteles")
-        }
-
-        setVuelos(await resVuelos.json())
-        setHoteles(await resHoteles.json())
+        setLibros(await resLibros.json())
 
       } catch (error) {
         setError(error.message)
@@ -67,17 +59,16 @@ function App() {
           </div>
         ) : (
           <Routes>
-            <Route path="/" element={<Inicio vuelos={vuelos} hoteles={hoteles} />} />
-            <Route path="/vuelos" element={<Vuelos vuelos={vuelos} setVuelos={setVuelos} />} />
-            <Route path="/vuelo/:id" element={<Vuelo />} />
-            <Route path="/vuelo/:id/fechas" element={<FechasVuelos />} />
-
-            <Route path="/hoteles" element={<Hoteles hoteles={hoteles} setHoteles={setHoteles} />} />
-            <Route path="/hotel/:id" element={<Hotel />} />
-            <Route path="/hotel/:id/fechas" element={<FechasHoteles />} />
+            <Route path="/" element={<Inicio libros={libros}/>} />
+            <Route path="/libros" element={<Libros libros={libros} setLibros={setLibros} />} />
+            <Route path="/libro/:id" element={<Libro />} />
+            <Route path="/libro/:id/fechas" element={<FechasLibros />} />
 
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/carrito" element={<Carrito />} />
+
+            <Route path="/usuarios" element={<Usuarios />} />
+            <Route path="/usuario/:id" element={<Usuario />} />
           </Routes>
         )}
 

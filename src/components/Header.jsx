@@ -1,6 +1,5 @@
 import "./Header.css"
 import {Link} from 'react-router-dom'
-import logo from "../../public/img/logo.jpg";
 
 
 function Header() {
@@ -9,11 +8,10 @@ function Header() {
             <a className="navbar-brand title" href="#">
                 
                 <img
-                    src={logo}
+                    src="/img/logo.jpg"
                     alt="Logo La Tiendita"
-                    width="54"   
+                    width="50"   
                     height="50"
-                    className="mx-auto rounded-circle"
                     title="Logo"
                     loading="lazy"
                 />
@@ -29,10 +27,10 @@ function Header() {
                         <Link to="/" className="nav-link active text-white" aria-current="page">Inicio</Link>
                     </li>
                     <li className="nav-item">
-                        <Link to="/vuelos" className="nav-link active text-white" aria-current="page">Destinos</Link>
+                        <Link to="/libros" className="nav-link active text-white" aria-current="page">Libros</Link>
                     </li>
                     <li className="nav-item">
-                        <Link to="/hoteles" className="nav-link active text-white">Hoteles</Link>
+                        <Link to="/usuarios" className="nav-link active text-white">Usuarios</Link>
                     </li>
                     <li className="nav-item">
                         <Link to="/carrito" className="nav-link active text-white" aria-current="page">Carrito</Link>
